@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEZ Stocks - Project Documentation Report</title>
+  <style>
+    :root {
+      --primary-color: #1a4f8a;
+      --secondary-color: #4a5568;
+      --accent-color: #2b6cb0;
+      --border-color: #e2e8f0;
+      --bg-light: #f7fafc;
+      --text-dark: #2d3748;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    h1 {
+      color: var(--primary-color);
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      color: var(--accent-color);
+      font-size: 24px;
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    h3 {
+      color: var(--primary-color);
+      font-size: 22px;
+      margin-top: 35px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    h4 {
+      color: var(--accent-color);
+      font-size: 16px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h5 {
+      color: var(--text-dark);
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    p, li {
+      font-size: 14.5px;
+      color: #4a5568;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--bg-light);
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    pre, code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+    }
+
+    pre {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 15px;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .badge-admin {
+      background-color: #fed7d7;
+      color: #9b2c2c;
+    }
+
+    .badge-user {
+      background-color: #edf2f7;
+      color: #4a5568;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .container {
+        padding: 20px;
+      }
+      h1, h2, h3 {
+        page-break-after: avoid;
+      }
+      pre {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- PAGE 1 -->
+    <div style="text-align: center; margin-top: 100px; margin-bottom: 120px;">
+      <h1 style="border: none; font-size: 38px; margin-bottom: 10px;">Full Stack Development with MERN</h1>
+      <h2 style="font-size: 26px; color: var(--secondary-color);">Project Documentation Report</h2>
+    </div>
+
+    <h3>1. Introduction</h3>
+    <h4>Project Title</h4>
+    <p style="font-weight: 600; font-size: 16px;">ShopEZ Stocks – Full Stack Stock Trading System</p>
+    
+    <h4>Team Members</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight: 600;">Pushkar Rao Laxmaiahgari</td>
+          <td>Individual Developer (Frontend, Backend, Database Design, Testing & Deployment)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 2 -->
+    <h3>2. Project Overview</h3>
+    <h4>Purpose</h4>
+    <p>
+      <strong>ShopEZ Stocks</strong> is a modern Full Stack Stock Trading Simulation Application developed using the MERN Stack (MongoDB, Express.js, React.js, and Node.js). The primary goal of this project is to provide users with a secure, real-time trading simulator where they can browse stocks, view historical performance charts, execute virtual buy and sell orders, and monitor overall portfolio performance.
+    </p>
+    <p>
+      The platform is designed to offer a user-friendly interface, secure authentication, virtual wallet tracking, automatic profit/loss calculation, and an admin dashboard to manage listings, inspect system logs, and view platform metrics.
+    </p>
+
+    <h4>Features</h4>
+    <ul>
+      <li>User Registration and Login</li>
+      <li>JWT-Based Authentication</li>
+      <li>Protected Dashboard Layouts & Protected Routes</li>
+      <li>Dynamic Stock Market Listings (with search & sector filters)</li>
+      <li>Virtual Wallet Management (pre-seeded with $10,000.00 virtual cash)</li>
+      <li>MERN Simulation Trading (BUY & SELL execution logs)</li>
+      <li>Dynamic Asset Valuation & Profit/Loss Calculation</li>
+      <li>Interactive Historical Price Line Charts (using Chart.js)</li>
+      <li>Allocation Sector Distribution Doughnut Charts</li>
+      <li>Transaction Order Audit Histories</li>
+      <li>Security Configuration & Mock Cash Deposit top-ups</li>
+      <li>Administrator Control Panel (Users, Transactions, Listings Managers)</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 3 -->
+    <h3>3. Architecture</h3>
+    <h4>Frontend Architecture</h4>
+    <p>
+      The frontend is developed using React.js and follows a component-based architecture. Reusable UI components are used to improve maintainability and scalability.
+    </p>
+    <p>Major frontend modules include:</p>
+    <ul>
+      <li>Authentication Module</li>
+      <li>Dashboard Panel</li>
+      <li>Market Catalog & Search views</li>
+      <li>Stock Details View</li>
+      <li>Securities Portfolio Summary</li>
+      <li>Transaction History Logs</li>
+      <li>User Profile Panel</li>
+      <li>Admin Dashboard Console</li>
+    </ul>
+    <p>React Router DOM is used for client-side navigation, while React Context API manages global states (AuthContext and ThemeContext).</p>
+
+    <h4>Backend Architecture</h4>
+    <p>
+      The backend is built using Node.js and Express.js following the MVC (Model-View-Controller) architecture.
+    </p>
+    <h5>Components</h5>
+    <ul>
+      <li><strong>Models:</strong> Handle database schema definitions and validations using Mongoose ODM.</li>
+      <li><strong>Controllers:</strong> Contain core business logic, order execution, password hashing, and response processing.</li>
+      <li><strong>Routes:</strong> Manage Express API routing endpoints.</li>
+      <li><strong>Middleware:</strong> Handle JWT verification, request logging, and global error handling.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 4 -->
+    <h4>Database Architecture</h4>
+    <p>MongoDB is used as the primary database. Collections include:</p>
+    <ul>
+      <li><strong>users:</strong> Handles user credentials, password hashes, balances, and access roles.</li>
+      <li><strong>stocks:</strong> Stores symbol codes, corporate names, sectors, prices, caps, and historical pricing points.</li>
+      <li><strong>portfolios:</strong> Keeps track of open security holdings, averages, cost bases, and returns.</li>
+      <li><strong>transactions:</strong> Logs of executed BUY/SELL actions.</li>
+    </ul>
+
+    <h3>4. Setup Instructions</h3>
+    <h4>Prerequisites</h4>
+    <p>Install the following software:</p>
+    <ul>
+      <li>Node.js (LTS version)</li>
+      <li>MongoDB Community Server & MongoDB Compass</li>
+      <li>Git</li>
+      <li>VS Code (or preferred editor)</li>
+    </ul>
+
+    <h4>Installation</h4>
+    <h5>Clone Repository</h5>
+    <pre>git clone &lt;repository-url&gt;</pre>
+    
+    <h5>Frontend Setup</h5>
+    <pre>cd frontend
+npm install</pre>
+
+    <h5>Backend Setup</h5>
+    <pre>cd backend
+npm install</pre>
+
+    <h5>Configure Environment Variables</h5>
+    <p>Create a <code>.env</code> file in the <code>backend/</code> directory:</p>
+    <pre>PORT=5000
+MONGO_URI=mongodb://localhost:27017/stock_trading_system
+JWT_SECRET=shopez_stocks_super_secret_jwt_key_12345
+NODE_ENV=development</pre>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 5 -->
+    <h3>5. Folder Structure</h3>
+    <pre>
+client (Frontend)
+├── public/
+├── src/
+│   ├── components/       # Navbar, Sidebar, TradeModal, ProtectedRoute
+│   ├── context/          # AuthContext, ThemeContext
+│   ├── hooks/            # useAuth, useTheme
+│   ├── layouts/          # DashboardLayout
+│   ├── pages/            # Dashboard, Market, StockDetails, Portfolio, etc.
+│   ├── routes/           # AppRoutes
+│   ├── services/         # stockService, tradeService, adminService
+│   ├── utils/            # formatters
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+└── package.json
+
+server (Backend)
+├── config/               # db.js (MongoDB Connection)
+├── controllers/          # authController, stockController, tradeController
+├── middleware/           # authMiddleware, errorMiddleware
+├── models/               # User, Stock, Portfolio, Transaction
+├── routes/               # authRoutes, stockRoutes, tradeRoutes
+├── utils/                # seeder, responseFormatter
+├── server.js
+└── package.json
+    </pre>
+
+    <h3>6. Running the Application</h3>
+    <h4>Start Frontend</h4>
+    <pre>cd frontend
+npm run dev</pre>
+    <p>Runs on: <code>http://localhost:3000</code></p>
+
+    <h4>Start Backend</h4>
+    <pre>cd backend
+npm run seed     # Seeds default stocks and admin user
+npm run dev      # Starts nodemon</pre>
+    <p>Runs on: <code>http://localhost:5000</code></p>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 6 -->
+    <h3>7. API Documentation</h3>
+    
+    <h4>Authentication APIs</h4>
+    <ul>
+      <li><strong>Register User:</strong> <code>POST /api/auth/register</code></li>
+      <li><strong>Login User:</strong> <code>POST /api/auth/login</code></li>
+      <li><strong>Get Profile:</strong> <code>GET /api/auth/profile</code> (Protected)</li>
+      <li><strong>Wallet Top-up:</strong> <code>POST /api/auth/topup</code> (Protected)</li>
+    </ul>
+
+    <h4>Stock APIs</h4>
+    <ul>
+      <li><strong>Get All Stocks:</strong> <code>GET /api/stocks</code></li>
+      <li><strong>Get Stock By ID:</strong> <code>GET /api/stocks/:id</code></li>
+      <li><strong>Add Stock Asset:</strong> <code>POST /api/stocks</code> (Admin)</li>
+      <li><strong>Update Stock Asset:</strong> <code>PUT /api/stocks/:id</code> (Admin)</li>
+      <li><strong>Delete Stock Asset:</strong> <code>DELETE /api/stocks/:id</code> (Admin)</li>
+    </ul>
+
+    <h4>Portfolio & Trading APIs</h4>
+    <ul>
+      <li><strong>Get Portfolio:</strong> <code>GET /api/portfolio</code> (Protected)</li>
+      <li><strong>Get Transactions Log:</strong> <code>GET /api/portfolio/history</code> (Protected)</li>
+      <li><strong>Buy Stock Order:</strong> <code>POST /api/trade/buy</code> (Protected)</li>
+      <li><strong>Sell Stock Order:</strong> <code>POST /api/trade/sell</code> (Protected)</li>
+    </ul>
+
+    <h4>Admin APIs</h4>
+    <ul>
+      <li><strong>Get Users List:</strong> <code>GET /api/admin/users</code> (Admin)</li>
+      <li><strong>Get All Transactions:</strong> <code>GET /api/admin/transactions</code> (Admin)</li>
+      <li><strong>Delete User:</strong> <code>DELETE /api/admin/user/:id</code> (Admin)</li>
+      <li><strong>Get Analytics:</strong> <code>GET /api/admin/analytics</code> (Admin)</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 7 -->
+    <h3>8. Authentication</h3>
+    <p>Authentication is securely implemented using JSON Web Tokens (JWT).</p>
+    
+    <h4>Authentication Process</h4>
+    <ol>
+      <li>User logs in with email and password credentials.</li>
+      <li>The server compares password hashes using <code>bcryptjs</code>.</li>
+      <li>Upon validation, a JWT token is generated and signed with the server's secret key.</li>
+      <li>The token is stored in the client browser's <code>localStorage</code>.</li>
+      <li>Protected routes inspect this token to authenticate users and verify access privileges.</li>
+    </ol>
+
+    <h4>Security Features</h4>
+    <ul>
+      <li>Password Hashing using bcryptjs salt rounds.</li>
+      <li>JWT Authentication headers.</li>
+      <li>Protected route elements for client views.</li>
+      <li>Role-Based Access Control (RBAC) separating Standard Users from Admins.</li>
+      <li>API request validations.</li>
+      <li>Global error catch middlewares.</li>
+    </ul>
+
+    <h3>9. User Interface</h3>
+    <p>The application features a modern, responsive user interface supporting light & dark theme custom variables.</p>
+    
+    <h4>Main Screens</h4>
+    <ul>
+      <li><strong>Landing Page:</strong> Entrance point and features highlight.</li>
+      <li><strong>Dashboard:</strong> Performance sheets, benchmark lines, and sector allocations.</li>
+      <li><strong>Market:</strong> Equities catalog with search inputs and order buttons.</li>
+      <li><strong>Stock Details:</strong> 15-day price history graphs and transaction console.</li>
+      <li><strong>Portfolio:</strong> Holdings values, returns, and cost bases.</li>
+      <li><strong>Transactions History:</strong> Audit logs list.</li>
+      <li><strong>Profile Panel:</strong> Security settings and virtual wallet deposits.</li>
+      <li><strong>Admin Portal:</strong> Analytics dashboard and stock editor.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 8 -->
+    <h3>10. Testing</h3>
+    
+    <h4>Testing Strategy</h4>
+    <p>The application is tested at different levels to ensure trade accuracy and endpoint security.</p>
+    
+    <h4>Types of Testing</h4>
+    <ul>
+      <li><strong>Unit Testing:</strong> Schema validation checks and validator regex.</li>
+      <li><strong>API Testing:</strong> Verification of route guards and role authenticators.</li>
+      <li><strong>UI Functional Testing:</strong> Interactive charts, theme toggles, and trade modals.</li>
+    </ul>
+
+    <h4>Tools Used</h4>
+    <ul>
+      <li>Postman (API collection testing)</li>
+      <li>Browser Developer Tools (console debug and network profiles)</li>
+      <li>Manual Functional Auditing (verifying wallet deductions and stock increments)</li>
+    </ul>
+
+    <h3>11. Known Issues</h3>
+    <ul>
+      <li>Stock valuations are simulated locally and do not update from live market API feeds.</li>
+      <li>Mock charts display a fixed history window and do not plot intraday changes.</li>
+    </ul>
+
+    <h3>12. Future Enhancements</h3>
+    <ul>
+      <li>Integration of live market feed APIs (e.g. Yahoo Finance/Finnhub).</li>
+      <li>Enforcing password strength complexity checks.</li>
+      <li>Enabling Multi-Factor Authentication (MFA).</li>
+      <li>Creating mock watchlists for traders.</li>
+    </ul>
+
+    <h3>Conclusion</h3>
+    <p>
+      <strong>ShopEZ Stocks</strong> successfully demonstrates a secure, high-aesthetic MERN stack stock trading simulation system. Featuring role-based access control, virtual wallet transactions, and dynamic interactive statistics, it serves as a highly scalable practice utility for stock market training.
+    </p>
+
+  </div>
+</body>
+</html>
