@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEZ Stocks - Project Report</title>
+  <style>
+    :root {
+      --font-family: 'Times New Roman', Times, serif;
+      --text-color: #000000;
+      --border-color: #000000;
+    }
+
+    body {
+      font-family: var(--font-family);
+      color: var(--text-color);
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+    }
+
+    /* A4 Page Formatting for browser display and print */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 25mm 20mm 20mm 25mm; /* Left margin 25mm for binding, others 20mm */
+      box-sizing: border-box;
+      position: relative;
+      background-color: #ffffff;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-content {
+      flex-grow: 1;
+      text-align: justify;
+      font-size: 12pt;
+    }
+
+    .page-footer {
+      text-align: center;
+      font-size: 11pt;
+      font-weight: normal;
+      height: 10mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Headings */
+    h1, h2, h3, h4 {
+      text-align: center;
+      margin-top: 0;
+      color: #000000;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      font-size: 13pt;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    /* Paragraphs and Lists */
+    p {
+      text-indent: 0.5in;
+      margin-bottom: 15px;
+      font-size: 12pt;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    ol, ul {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 12pt;
+    }
+
+    /* Table styles */
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    .report-table th, .report-table td {
+      border: 1px solid var(--border-color);
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 11pt;
+    }
+
+    .report-table th {
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Centered Logo */
+    .logo-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .logo-img {
+      width: 120px;
+      height: auto;
+    }
+
+    /* Spacing helpers */
+    .spacer-lg { height: 60px; }
+    .spacer-md { height: 30px; }
+
+    /* Print settings overrides */
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER PAGE -->
+  <div class="page">
+    <div class="page-content" style="text-align: center;">
+      <div class="spacer-md"></div>
+      <span style="font-size: 16pt; font-weight: bold; display: block; margin-bottom: 5px;">A Summer Internship - I</span>
+      <span style="font-size: 14pt; font-weight: bold; display: block; margin-bottom: 5px;">Project Report</span>
+      <span style="font-size: 12pt; font-weight: normal; display: block; margin-bottom: 5px;">on</span>
+      <span style="font-size: 16pt; font-weight: bold; display: block; margin-bottom: 30px;">"SHOPEZ STOCKS - STOCK TRADING SYSTEM"</span>
+      
+      <span style="font-size: 12pt; display: block; margin-bottom: 30px;">
+        Submitted in partial fulfilment of the Requirements<br>
+        for the award of the Degree of
+      </span>
+      
+      <span style="font-size: 14pt; font-weight: bold; display: block; margin-bottom: 5px;">Bachelor of Technology</span>
+      <span style="font-size: 12pt; display: block; margin-bottom: 5px;">in</span>
+      <span style="font-size: 14pt; font-weight: bold; display: block; margin-bottom: 40px;">Computer Science & Engineering</span>
+      
+      <span style="font-size: 12pt; display: block; margin-bottom: 5px;">By</span>
+      <span style="font-size: 14pt; font-weight: bold; display: block; margin-bottom: 5px;">Nallanagula Pranay Sai</span>
+      <span style="font-size: 12pt; font-weight: bold; display: block; margin-bottom: 30px;">(24EG105D38)</span>
+      
+      <span style="font-size: 12pt; display: block; margin-bottom: 40px;">
+        Under the Guidance of<br>
+        <strong>Dr. B. V. V. Siva Prasad</strong>
+      </span>
+      
+      <div class="logo-container">
+        <!-- SVG local logo representing Anurag University logo placeholder -->
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-img" style="margin: 0 auto; display: block;">
+          <path d="M20 20L40 80L50 50L60 80L80 20" stroke="#b32d2e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 80H90" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      
+      <span style="font-size: 13pt; font-weight: bold; display: block; margin-top: 15px; text-transform: uppercase;">Department of Computer Science & Engineering</span>
+      <span style="font-size: 14pt; font-weight: bold; display: block; margin-top: 5px; text-transform: uppercase;">Anurag University</span>
+      <span style="font-size: 11pt; display: block; margin-top: 5px;">GHATKESAR (M), MEDCHAL DISTRICT, HYDERABAD-88</span>
+      <span style="font-size: 12pt; font-weight: bold; display: block; margin-top: 15px;">Academic Year: 2026-2027</span>
+    </div>
+    <div class="page-footer"></div>
+  </div>
+
+  <!-- PAGE 2: UNIVERSITY CERTIFICATE -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2 style="text-transform: uppercase; margin-bottom: 5px;">Anurag University</h2>
+      <h2 style="font-weight: normal; margin-bottom: 25px;">Department of Computer Science & Engineering</h2>
+      
+      <div class="logo-container" style="margin: 20px 0;">
+        <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto; display: block;">
+          <path d="M20 20L40 80L50 50L60 80L80 20" stroke="#b32d2e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 80H90" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 style="margin-top: 15px; margin-bottom: 30px; letter-spacing: 1px;">Certificate</h1>
+      
+      <p style="line-height: 1.8;">
+        I, <strong>Nallanagula Pranay Sai</strong>, bearing hall ticket number, <strong>24EG105D38</strong>, hereby declare that the project report entitled <strong>"ShopEZ Stocks - Stock Trading System"</strong> Department of Computer Science & Engineering, Anurag University, Hyderabad, is submitted in partial fulfilment of the requirement for the award of the degree of <strong>Bachelor of Technology</strong> in <strong>Computer Science & Engineering</strong>.
+      </p>
+      
+      <p style="line-height: 1.8;">
+        This is a record of bonafide work carried out by me and the results embodied in this project report have not been submitted to any other university or institute for the award of any other degree or diploma.
+      </p>
+      
+      <div class="spacer-lg"></div>
+      <div class="spacer-lg"></div>
+      
+      <div style="display: flex; justify-content: space-between; margin-top: 50px; padding: 0 10px;">
+        <div style="text-align: left;">
+          <span style="font-weight: bold; display: block; border-top: 1px solid #000; width: 220px; padding-top: 5px;">Signature of The Guide</span>
+          <span style="font-size: 11pt; display: block; margin-top: 2px;">Dr. B. V. V. Siva Prasad</span>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-weight: bold; display: block; border-top: 1px solid #000; width: 220px; padding-top: 5px; margin-left: auto;">Nallanagula Pranay Sai</span>
+          <span style="font-size: 11pt; display: block; margin-top: 2px;">24EG105D38</span>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"></div>
+  </div>
+
+  <!-- PAGE 3: ACKNOWLEDGEMENT (i) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>Acknowledgment</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        I would like to express my sincere thanks and deep sense of gratitude to project supervisor <strong>Dr. B. V. V. Siva Prasad</strong>, for his constant encouragement and inspiring guidance without which this project could not have been completed. His critical reviews and constructive comments improved our grasp of the subject and steered to the fruitful completion of the work. His patience, guidance and encouragement made this project possible.
+      </p>
+      
+      <p>
+        I would like to express my sincere gratitude to Dr. Archana Mantri, Vice Chancellor, Anurag University and Dr. V. Vijaya Kumar, Dean School of Engineering, Anurag University for their encouragement and support.
+      </p>
+      
+      <p>
+        I would like to acknowledge my sincere gratitude for the support extended to Dr. P. Raja Sekhar Reddy, Head of the Department CSE Cluster-1, whose research expertise and commitment to the highest standards continuously motivated us during the crucial stage of our project work.
+      </p>
+      
+      <div class="spacer-lg"></div>
+      
+      <div style="float: right; text-align: right; margin-top: 40px; padding-right: 20px;">
+        <span style="font-weight: bold; display: block;">Nallanagula Pranay Sai</span>
+        <span style="display: block; font-size: 11pt;">Hall Ticket Number: 24EG105D38</span>
+      </div>
+    </div>
+    <div class="page-footer">i</div>
+  </div>
+
+  <!-- PAGE 4: DECLARATION (ii) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>Declaration</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        I hereby declare that the project entitled <strong>"ShopEZ Stocks - Stock Trading System"</strong> submitted to the Department of Computer Science & Engineering is an original work carried out by us under the guidance of <strong>Dr. B. V. V. Siva Prasad</strong>. The work presented in this report has not been submitted elsewhere for the award of any degree.
+      </p>
+      
+      <div class="spacer-lg"></div>
+      <div class="spacer-lg"></div>
+      
+      <div style="float: right; text-align: right; margin-top: 40px; padding-right: 20px;">
+        <span style="font-weight: bold; display: block;">Nallanagula Pranay Sai</span>
+        <span style="display: block; font-size: 11pt;">Hall Ticket Number: 24EG105D38</span>
+      </div>
+    </div>
+    <div class="page-footer">ii</div>
+  </div>
+
+  <!-- PAGE 5: TABLE OF CONTENTS (iii) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>Table of Contents</h1>
+      <div class="spacer-md"></div>
+      
+      <table class="report-table" style="border: none;">
+        <thead>
+          <tr style="border-bottom: 2px solid #000;">
+            <th style="border: none; text-align: left;">TOPICS</th>
+            <th style="border: none; text-align: right; width: 120px;">PAGE NO.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: none; padding: 6px 0;">Acknowledgement</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">i</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">Declaration</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">ii</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">Abstract</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">iv</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">1. Introduction</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">1</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">2. Problem Statement</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">3</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">3. Objectives</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">5</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">4. Scope of the Project</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">7</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">5. Existing System</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">10</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">6. Proposed System</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">12</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">7. Software & Hardware Requirements</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">15</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">8. System Design</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">17</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">9. Flowchart & Algorithm</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">21</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">10. Modules Description</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">24</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">11. Implementation</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">27</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">12. Results / Output Screens</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">30</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">13. Advantages & Limitations</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">34</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">14. Future Enhancements</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">36</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">15. Conclusion</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">38</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">16. References</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">40</td>
+          </tr>
+          <tr>
+            <td style="border: none; padding: 6px 0;">17. Source Code</td>
+            <td style="border: none; text-align: right; padding: 6px 0;">42</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="page-footer">iii</div>
+  </div>
+
+  <!-- PAGE 6: ABSTRACT (iv) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>Abstract</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The rapid advancement of web technologies combined with a growing interest in individual financial markets has increased the demand for accessible financial educational tools. The <strong>"ShopEZ Stocks"</strong> system is a full-stack virtual stock trading simulation platform built using the MERN architecture (MongoDB, Express.js, React.js, and Node.js). The primary goal of this application is to provide a risk-free, highly interactive environment where student traders and retail beginners can learn the mechanics of stock trading, practice order placement, analyze historical data trends, and manage virtual portfolios.
+      </p>
+      
+      <p>
+        The backend engine utilizes Express.js and Node.js to provide secure RESTful endpoints, implementing JSON Web Tokens (JWT) for authentication and bcryptjs for encrypting user credentials. A MongoDB Community Server serves as the database tier, storing and indexing user information, real-time simulated stock prices, portfolio holdings, and transaction logs. On the frontend, React.js leverages the Bootstrap framework and the Chart.js visualization library to present a premium dashboard displaying live portfolio valuation trends, sector distributions, and top gainers and losers in the market.
+      </p>
+
+      <p>
+        Through comprehensive transaction tracking, real-time valuation updates, and role-based admin controls for managing stock listings, "ShopEZ Stocks" bridges the gap between financial theory and practical execution. This project successfully demonstrates the deployment of a secure, responsive, and data-dense web application aligned with professional software engineering standards.
+      </p>
+    </div>
+    <div class="page-footer">iv</div>
+  </div>
+
+  <!-- PAGE 7: CHAPTER 1: INTRODUCTION (Page 1) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>1. Introduction</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        In recent years, retail participation in global financial markets has experienced unprecedented growth. Facilitated by mobile commission-free brokerages, millions of new investors have entered the stock market. However, a significant barrier to entry remains: the lack of practical financial literacy and the high risk of capital loss for inexperienced traders. Stock trading requires a deep understanding of market dynamics, order execution styles, portfolio management, and risk mitigation strategies.
+      </p>
+      
+      <p>
+        To address this education gap, this project details the development of **"ShopEZ Stocks"**, a web-based virtual stock trading system. Built using the MERN technology stack, the application simulates the real-world experience of trading equities on major exchanges without any financial risk. Users are provided with a starting balance of $10,000.00 in virtual cash to purchase and sell prominent equities such as Apple (AAPL), Microsoft (MSFT), and Nvidia (NVDA).
+      </p>
+      
+      <p>
+        By offering interactive chart trend lines, automatic average cost basis tracking, and live profit/loss audits, the system provides a detailed playground for learning market principles. Administrators are equipped with dedicated desks to manage the list of available stocks, audit all transactions on the system, and monitor overall platform analytics.
+      </p>
+    </div>
+    <div class="page-footer">1</div>
+  </div>
+
+  <!-- PAGE 8: INTRODUCTION CONTINUED (Page 2) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2>1.1 Project Context and Background</h2>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The project was conceptualized as part of a summer internship program to demonstrate full-stack engineering proficiency in building responsive, database-driven web applications. The MERN stack was selected due to its unified use of JavaScript across the entire stack, promoting faster development cycles and robust JSON data interchange between client and server layers.
+      </p>
+      
+      <p>
+        ShopEZ Stocks targets young students and aspiring investors. By packaging complex financial concepts into a highly polished, responsive interface with a dark-theme aesthetic, the platform reduces the intimidation factor associated with traditional trading terminals. It focuses on the core mechanics of stock execution, ensuring users understand:
+      </p>
+      
+      <ul>
+        <li><strong>Bid-Ask Spreads and Current Prices:</strong> How stock values shift dynamically based on buying and selling pressure.</li>
+        <li><strong>Buying Power Management:</strong> Keeping track of liquid cash vs. assets valuation.</li>
+        <li><strong>Transaction Auditing:</strong> Recording complete logs of trade histories for tax and performance review.</li>
+        <li><strong>Administrative Moderation:</strong> Providing tools to regulate catalog assets and inspect active user registries.</li>
+      </ul>
+    </div>
+    <div class="page-footer">2</div>
+  </div>
+
+  <!-- PAGE 9: CHAPTER 2: PROBLEM STATEMENT (Page 3) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>2. Problem Statement</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        Existing financial education platforms are often split between dry, theoretical textbooks and actual trading platforms that require real capital. Beginner traders face several significant obstacles when attempting to learn the market:
+      </p>
+      
+      <ol>
+        <li><strong>High Financial Barriers:</strong> Placing real money in the market without prior execution practice often leads to quick losses and discourages future learning.</li>
+        <li><strong>Overwhelming UI Layouts:</strong> Commercial trading terminals (like Bloomberg or Interactive Brokers) display dense tables of numbers and complex indicators that confuse and intimidate novices.</li>
+        <li><strong>Lack of Sandbox Environments:</strong> Many simulator platforms lack robust database management, failing to accurately track average cost bases across multiple partial buys and sells.</li>
+        <li><strong>Poor Mobile Responsiveness:</strong> Many legacy simulators are designed only for desktop, ignoring the modern shift towards mobile-first trading.</li>
+      </ol>
+      
+      <p>
+        Therefore, there is a clear need for a simplified, secure, and visually appealing web application that replicates stock transactions, calculates live portfolio returns, and remains fully functional and responsive across mobile and desktop devices.
+      </p>
+    </div>
+    <div class="page-footer">3</div>
+  </div>
+
+  <!-- PAGE 10: CHAPTER 3: OBJECTIVES (Page 4) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>3. Objectives</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The primary objective of this project is to design, develop, and deploy the **ShopEZ Stocks** trading simulator. The specific engineering objectives include:
+      </p>
+      
+      <ul>
+        <li><strong>Secure User Management:</strong> Implement robust registration and login systems using JWT authentication and encrypted database credentials to protect user profiles.</li>
+        <li><strong>Interactive Market Visualization:</strong> Integrate Chart.js to render clear, interactive line charts showing 15-day price history trends for each listed security.</li>
+        <li><strong>Accurate Portfolio Engine:</strong> Develop a backend algorithm to dynamically calculate average cost basis, current valuations, and live profits/losses across all partial transactions.</li>
+        <li><strong>Unified Responsive Layout:</strong> Apply Bootstrap grids and custom CSS properties to deliver a premium responsive dark-mode theme that works seamlessly across smartphones, tablets, and desktops.</li>
+        <li><strong>Administrative Control Console:</strong> Provide an administrative interface to audit active users, manage listings (create, read, update, delete stocks), and view monthly volume analytics.</li>
+      </ul>
+    </div>
+    <div class="page-footer">4</div>
+  </div>
+
+  <!-- PAGE 11: CHAPTER 4: SCOPE OF THE PROJECT (Page 5) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>4. Scope of the Project</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The scope of **ShopEZ Stocks** is designed around building a highly interactive, responsive, and secure web application that simulates equity trading. The platform does not place real trades on actual stock exchanges; instead, it establishes a sandboxed environment where users can experiment with market dynamics. The functional boundaries of the project include:
+      </p>
+      
+      <ul>
+        <li><strong>Simulated Financial Engine:</strong> A starting liquid cash balance of $10,000.00 is assigned to all new profiles. This capital can be deployed to purchase and sell real stock tickers (AAPL, GOOGL, MSFT, etc.) based on active market prices.</li>
+        <li><strong>Real-Time Price Emulation:</strong> The backend computes price shifts, including random walk fluctuations, to simulate market movements and test user strategies.</li>
+        <li><strong>Portfolio Bookkeeping:</strong> The system automatically manages open positions. It dynamically recalculates average cost bases, current market valuations, and total return percentages.</li>
+        <li><strong>Audit Logging:</strong> A detailed transaction ledger records all trade events (BUY/SELL actions), tracking timestamps, share counts, execution prices, and net valuations.</li>
+      </ul>
+    </div>
+    <div class="page-footer">5</div>
+  </div>
+
+  <!-- PAGE 12: CHAPTER 4 CONTINUED: SCOPE LIMITS (Page 6) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2>4.1 Project Boundaries and Out-of-Scope Elements</h2>
+      <div class="spacer-md"></div>
+      
+      <p>
+        To ensure a robust implementation within the internship timeline, clear boundaries were defined. The following items are explicitly out of scope for the current version:
+      </p>
+      
+      <ul>
+        <li><strong>Live Integration with Brokerages:</strong> The platform does not route trades to clearing firms or standard brokerage companies. No real money or actual stock certificates are exchanged.</li>
+        <li><strong>Advanced Order Types:</strong> Execution is limited to immediate market orders. Limit orders, stop losses, and options/margin trading are excluded.</li>
+        <li><strong>Real-time API dependencies:</strong> Rather than depending on paid financial APIs that might exceed rate limits, the backend maintains a robust simulated pricing engine.</li>
+        <li><strong>Bank Transactions:</strong> Funding the virtual wallet does not execute bank transfers; it is handled through a simple top-up simulation card.</li>
+      </ul>
+      <p>
+        By establishing these boundaries, the project focuses on delivering a robust, clean user experience, with accurate database calculations and a responsive interface.
+      </p>
+    </div>
+    <div class="page-footer">6</div>
+  </div>
+
+  <!-- PAGE 13: CHAPTER 5: EXISTING SYSTEM (Page 7) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>5. Existing System</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        Currently, most educational financial platforms fall into one of two categories, both of which present distinct disadvantages for beginner investors:
+      </p>
+      
+      <h3>5.1 Textbook-style Theories</h3>
+      <p>
+        Many university courses rely on static case studies and textbooks to explain market structures. While this provides a strong theoretical foundation, it lacks practical application. Students struggle to understand how order books shift, how transaction fees affect portfolios, or how emotional bias impacts decision-making.
+      </p>
+      
+      <h3>5.2 High-End Brokerage Accounts</h3>
+      <p>
+        Beginners can open real accounts on platforms like Robinhood or Interactive Brokers. However, these systems feature complex, data-dense interfaces that can overwhelm new users. Furthermore, practicing with real money introduces high financial risk, which often deters beginners after their first loss.
+      </p>
+      
+      <p>
+        While some platforms offer "paper trading" modes, they are often buried inside complex desktop applications that require a paid subscription, making them inaccessible to the general public.
+      </p>
+    </div>
+    <div class="page-footer">7</div>
+  </div>
+
+  <!-- PAGE 14: CHAPTER 6: PROPOSED SYSTEM (Page 8) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>6. Proposed System</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The proposed **ShopEZ Stocks** application addresses these challenges by providing a secure, responsive, and easy-to-use virtual stock trading platform. The system is designed to bridge the gap between financial theory and real-world execution.
+      </p>
+      
+      <p>
+        Key features of the proposed system include:
+      </p>
+      
+      <ul>
+        <li><strong>Clean User Interface:</strong> A premium, custom-styled dark theme that highlights critical metrics (buying power, aggregate returns, and portfolio value) without cluttering the screen.</li>
+        <li><strong>Risk-Free Transactions:</strong> Users practice execution strategies with virtual cash, build confidence, and analyze trade outcomes without risking real capital.</li>
+        <li><strong>MERN Stack Architecture:</strong> Built on MongoDB, Express.js, React.js, and Node.js, ensuring fast page loads and smooth data handling.</li>
+        <li><strong>Automatic Portfolio Bookkeeping:</strong> The backend calculates average costs and returns across multiple transactions, ensuring accurate performance metrics.</li>
+      </ul>
+    </div>
+    <div class="page-footer">8</div>
+  </div>
+
+  <!-- PAGE 15: CHAPTER 6 CONTINUED (Page 9) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2>6.1 Key System Benefits</h2>
+      <div class="spacer-md"></div>
+      
+      <p>
+        By focusing on accessibility and ease of use, ShopEZ Stocks offers several distinct advantages over traditional financial learning tools:
+      </p>
+      
+      <ul>
+        <li><strong>Cross-Device Compatibility:</strong> The interface automatically adapts to smartphones, tablets, and desktops, allowing users to monitor their positions on the go.</li>
+        <li><strong>Educational Visualization:</strong> Historical price charts help users visualize market trends and understand price patterns.</li>
+        <li><strong>Administrative Moderation:</strong> A dedicated admin dashboard allows administrators to manage listings, audit user transactions, and monitor platform performance.</li>
+        <li><strong>Interactive Feedback:</strong> Real-time alerts and updates provide immediate feedback on order status, account balances, and market movements.</li>
+      </ul>
+      <p>
+        Overall, the proposed system provides a secure, engaging, and practical learning environment for aspiring investors.
+      </p>
+    </div>
+    <div class="page-footer">9</div>
+  </div>
+
+  <!-- PAGE 16: CHAPTER 7: SOFTWARE & HARDWARE REQUIREMENTS (Page 10) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>7. Software & Hardware Requirements</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        To develop, test, and run the ShopEZ Stocks application, the following system requirements must be met:
+      </p>
+      
+      <h3>7.1 Hardware Requirements</h3>
+      <ul>
+        <li><strong>Processor:</strong> Intel Core i5 or AMD Ryzen 5 (or equivalent), 2.0 GHz or higher.</li>
+        <li><strong>Memory (RAM):</strong> Minimum 8 GB (16 GB recommended for running concurrent development servers and database instances).</li>
+        <li><strong>Storage:</strong> 256 GB Solid State Drive (SSD) with at least 10 GB of free space for database files and project dependencies.</li>
+        <li><strong>Display:</strong> Minimum resolution of 1366 x 768 pixels.</li>
+      </ul>
+
+      <h3>7.2 Software Requirements</h3>
+      <ul>
+        <li><strong>Operating System:</strong> Windows 10/11 (64-bit), macOS, or Linux.</li>
+        <li><strong>Database Tier:</strong> MongoDB Community Server (v7.0 or higher) and MongoDB Compass.</li>
+        <li><strong>Runtime Environment:</strong> Node.js (v18.x or higher) and npm package manager.</li>
+        <li><strong>Development Tools:</strong> Visual Studio Code (VS Code) and Git.</li>
+        <li><strong>Web Browser:</strong> Google Chrome, Microsoft Edge, or Mozilla Firefox.</li>
+      </ul>
+    </div>
+    <div class="page-footer">10</div>
+  </div>
+
+  <!-- PAGE 17: CHAPTER 8: SYSTEM DESIGN (Page 11) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>8. System Design</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The system architecture follows a clean MVC (Model-View-Controller) design pattern to separate concerns and ensure a modular, maintainable codebase.
+      </p>
+      
+      <div class="logo-container" style="margin: 20px 0;">
+        <!-- Architecture Diagram SVG -->
+        <svg width="450" height="200" viewBox="0 0 450 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto; display: block;">
+          <rect x="10" y="50" width="100" height="80" rx="6" fill="#1d3557" stroke="#ffffff" stroke-width="2"/>
+          <text x="60" y="95" fill="#ffffff" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">React Client</text>
+          
+          <path d="M120 90H170" stroke="#000000" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M170 100H120" stroke="#000000" stroke-width="2" marker-end="url(#arrow)"/>
+          
+          <rect x="180" y="50" width="100" height="80" rx="6" fill="#457b9d" stroke="#ffffff" stroke-width="2"/>
+          <text x="230" y="95" fill="#ffffff" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">Express Server</text>
+          
+          <path d="M290 90H340" stroke="#000000" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M340 100H290" stroke="#000000" stroke-width="2" marker-end="url(#arrow)"/>
+          
+          <rect x="350" y="50" width="90" height="80" rx="6" fill="#e63946" stroke="#ffffff" stroke-width="2"/>
+          <text x="395" y="95" fill="#ffffff" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">MongoDB</text>
+          
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <p>
+        The Client Layer interacts with the Server Layer using asynchronous HTTP requests (via Axios). The Server Layer processes these requests, performs business logic operations, and queries the Database Layer using Mongoose ODM to retrieve or update data.
+      </p>
+    </div>
+    <div class="page-footer">11</div>
+  </div>
+
+  <!-- PAGE 18: CHAPTER 8 CONTINUED (Page 12) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2>8.1 Module Components and Communication</h2>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The system is divided into four main components that communicate with each other to deliver a seamless user experience:
+      </p>
+      
+      <ul>
+        <li><strong>Authentication Component:</strong> Manages registration, login, and token generation. It uses JWT to protect private routes and authorize transactions.</li>
+        <li><strong>Market Component:</strong> Handles stock listings, text search, sector filtering, and price charts. It queries the database for stock metrics and returns them to the frontend.</li>
+        <li><strong>Portfolio Component:</strong> Tracks user cash, stock holdings, and returns. It updates automatically when users execute transactions.</li>
+        <li><strong>Admin Component:</strong> Manages listings, audits user trades, and generates platform metrics. It is protected by role-based access control.</li>
+      </ul>
+      <p>
+        This modular structure ensures that each component can be developed, tested, and updated independently, improving overall system stability.
+      </p>
+    </div>
+    <div class="page-footer">12</div>
+  </div>
+
+  <!-- PAGE 19: CHAPTER 8 CONTINUED: DATABASE TABLES (Page 13) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2>8.2 Database Schema Specifications</h2>
+      <div class="spacer-md"></div>
+      
+      <p>
+        MongoDB stores application data across four main collections. The schemas are defined as follows:
+      </p>
+
+      <h3>1. Users Schema</h3>
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>name</td>
+            <td>String</td>
+            <td>User's display name</td>
+          </tr>
+          <tr>
+            <td>email</td>
+            <td>String</td>
+            <td>Unique login email address</td>
+          </tr>
+          <tr>
+            <td>password</td>
+            <td>String</td>
+            <td>Hashed login credentials</td>
+          </tr>
+          <tr>
+            <td>walletBalance</td>
+            <td>Number</td>
+            <td>Liquid cash available (Default: $10,000.00)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. Stocks Schema</h3>
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>symbol</td>
+            <td>String</td>
+            <td>Ticker symbol (e.g. AAPL)</td>
+          </tr>
+          <tr>
+            <td>companyName</td>
+            <td>String</td>
+            <td>Company name</td>
+          </tr>
+          <tr>
+            <td>currentPrice</td>
+            <td>Number</td>
+            <td>Current stock valuation</td>
+          </tr>
+          <tr>
+            <td>sector</td>
+            <td>String</td>
+            <td>Market sector (e.g. Technology)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="page-footer">13</div>
+  </div>
+
+    </div>
+    <div class="page-footer">14</div>
+  </div>
+
+  <!-- PAGE 21: CHAPTER 10: MODULES DESCRIPTION (Page 15) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>10. Modules Description</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The **ShopEZ Stocks** application is divided into five core functional modules that manage user interactions, data validation, transactional consistency, and visual analysis.
+      </p>
+
+      <h3>10.1 Authentication and Access Control</h3>
+      <p>
+        This module manages user signup, secure login, password encryption, and state persistence. When a user registers or logs in, the backend encrypts credentials using `bcryptjs` and returns a signed JSON Web Token (JWT). The frontend stores this token in the browser's `localStorage` and appends it to all subsequent HTTP request headers to access protected routes.
+      </p>
+
+      <h3>10.2 Market Catalog Service</h3>
+      <p>
+        This module displays the list of available stocks, manages text search, and filters stocks by sector (e.g. Technology, Consumer Cyclical, Financial Services). It retrieves current prices and day changes, and tracks historical price points to render price trend lines on the dashboard.
+      </p>
+    </div>
+    <div class="page-footer">15</div>
+  </div>
+
+  <!-- PAGE 22: CHAPTER 10 CONTINUED: ARCHITECTURE MODULES (Page 16) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h3>10.3 Portfolio Tracking Engine</h3>
+      <p>
+        This module tracks user cash and stock holdings. It calculates the current market value of all open positions, the total cost basis, and the cumulative profit or loss percentage. These metrics update automatically whenever a user completes a buy or sell transaction.
+      </p>
+
+      <h3>10.4 Transaction Ledger System</h3>
+      <p>
+        This module logs all trade events, capturing timestamps, stock symbols, transaction types (BUY/SELL), share quantities, execution prices, and net valuations. This history provides users with a comprehensive audit trail to review past trades and analyze performance.
+      </p>
+
+      <h3>10.5 Administrator Operations Control</h3>
+      <p>
+        This module provides administrators with tools to manage stock listings, audit user transactions, and monitor platform analytics. It is protected by role-based access control (RBAC), ensuring that only authorized accounts can access admin-level operations.
+      </p>
+    </div>
+    <div class="page-footer">16</div>
+  </div>
+
+  <!-- PAGE 23: CHAPTER 11: IMPLEMENTATION (Page 17) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>11. Implementation</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The application is implemented as a single-page application (SPA) using React.js for the client-side interface and Node.js with Express.js for the backend API. Mongoose ODM manages data validation and database communication.
+      </p>
+
+      <h3>11.1 Backend Implementation Details</h3>
+      <p>
+        The backend server is initialized in `server.js`, which configures Express middleware, connects to MongoDB, and registers the API route handlers. Environment variables, such as database credentials and JWT keys, are managed securely using `dotenv`. Passwords are encrypted before database insertion using a one-way hashing algorithm.
+      </p>
+
+      <h3>11.2 Frontend State and Routing</h3>
+      <p>
+        The frontend utilizes `react-router-dom` to manage client-side routing and protected route guards. Context providers (`AuthContext` and `ThemeContext`) manage global states, such as user login status and dark/light themes. Axios configures request interceptors to automatically append JWT authorization tokens to secure requests.
+      </p>
+    </div>
+    <div class="page-footer">17</div>
+  </div>
+
+  <!-- PAGE 24: CHAPTER 11 CONTINUED: RUNNING CODE (Page 18) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2>11.3 Transaction Implementation</h2>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The transaction flow relies on a secure backend route `/api/trade` that processes buy and sell orders. When a user submits an order, the backend checks for sufficient cash or shares, calculates the trade value, deducts or credits the user's wallet, updates the user's portfolio holdings, logs the transaction, and returns the updated state to the client.
+      </p>
+      
+      <p>
+        To maintain data integrity and prevent overdrafts, transactions are processed sequentially. If any check fails, the backend aborts the trade and returns an error message, which the frontend displays to the user.
+      </p>
+
+      <p>
+        The database seeder script in the backend (`utils/seeder.js`) populates MongoDB with initial mock products and default user accounts. This allows developers to test the application in a realistic environment with pre-populated catalog items.
+      </p>
+    </div>
+    <div class="page-footer">18</div>
+  </div>
+
+  <!-- PAGE 25: CHAPTER 12: RESULTS / OUTPUT SCREENS (Page 19) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>12. Results / Output Screens</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        This section displays mock representations of the primary user interfaces in the ShopEZ Stocks application, showing the layout and data visualization.
+      </p>
+
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 25px;">
+        <!-- Card representation of Login Page -->
+        <div style="border: 1px solid #ccc; width: 200px; height: 140px; padding: 10px; box-sizing: border-box; background-color: #121826; border-radius: 6px; color: #fff; text-align: center;">
+          <strong style="font-size: 9pt; display: block; margin-bottom: 5px;">Login Interface</strong>
+          <div style="border: 1px solid #333; background: #0b0f19; height: 20px; font-size: 8px; line-height: 20px; margin-bottom: 5px; color: #666;">john@example.com</div>
+          <div style="border: 1px solid #333; background: #0b0f19; height: 20px; font-size: 8px; line-height: 20px; margin-bottom: 10px; color: #666;">••••••••</div>
+          <button style="background: #0d6efd; color: #fff; border: none; font-size: 8px; width: 100%; height: 20px; border-radius: 3px;">Sign In</button>
+        </div>
+
+        <!-- Card representation of Trader Dashboard -->
+        <div style="border: 1px solid #ccc; width: 200px; height: 140px; padding: 10px; box-sizing: border-box; background-color: #121826; border-radius: 6px; color: #fff; font-size: 8pt;">
+          <strong style="font-size: 9pt; display: block; text-align: center; margin-bottom: 5px;">Trader Dashboard</strong>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 7pt;">
+            <span>Portfolio: $10,000.00</span>
+            <span style="color: #198754;">+0.00%</span>
+          </div>
+          <!-- Sparkline representation -->
+          <div style="height: 35px; border-bottom: 1px solid #333; margin-bottom: 5px; position: relative;">
+            <svg width="180" height="30" viewBox="0 0 100 30" style="position: absolute; bottom: 0;">
+              <path d="M0 25C10 23, 20 28, 30 20C40 18, 50 15, 60 12C70 10, 80 5, 90 2C95 1, 100 0, 100 0" fill="none" stroke="#0d6efd" stroke-width="2"/>
+            </svg>
+          </div>
+          <div style="font-size: 6.5pt; color: #aaa; text-align: center;">Market Benchmark Trend</div>
+        </div>
+
+        <!-- Card representation of Equities Market -->
+        <div style="border: 1px solid #ccc; width: 200px; height: 140px; padding: 10px; box-sizing: border-box; background-color: #121826; border-radius: 6px; color: #fff; font-size: 7pt;">
+          <strong style="font-size: 9pt; display: block; text-align: center; color: #fff; margin-bottom: 5px;">Equities Catalog</strong>
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 2px; margin-bottom: 3px; font-weight: bold;">
+            <span>Ticker</span>
+            <span>Price</span>
+            <span>Trade</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+            <span>AAPL</span>
+            <span>$178.50</span>
+            <span style="color: #198754;">Buy</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+            <span>MSFT</span>
+            <span>$320.40</span>
+            <span style="color: #198754;">Buy</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span>NVDA</span>
+            <span>$485.20</span>
+            <span style="color: #198754;">Buy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer">19</div>
+  </div>
+
+  <!-- PAGE 26: CHAPTER 12 CONTINUED (Page 20) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h2>12.1 Detailed Portfolio & Order Logs Results</h2>
+      <div class="spacer-md"></div>
+      
+      <p>
+        Users can view their open stock positions and trade histories, helping them analyze their performance and refine their trading strategies.
+      </p>
+
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 25px;">
+        <!-- Card representation of Securities Portfolio -->
+        <div style="border: 1px solid #ccc; width: 200px; height: 140px; padding: 10px; box-sizing: border-box; background-color: #121826; border-radius: 6px; color: #fff; font-size: 7.5pt;">
+          <strong style="font-size: 9pt; display: block; text-align: center; margin-bottom: 5px;">Securities Portfolio</strong>
+          <div style="text-align: center; margin-top: 20px; color: #aaa;">
+            <i class="bi bi-briefcase" style="font-size: 14pt; display: block;"></i>
+            <span>Your portfolio is empty.</span>
+            <button style="background: #0d6efd; color: #fff; border: none; font-size: 7px; border-radius: 3px; display: block; margin: 5px auto; padding: 3px 6px;">Browse Equities</button>
+          </div>
+        </div>
+
+        <!-- Card representation of Transaction Logs -->
+        <div style="border: 1px solid #ccc; width: 200px; height: 140px; padding: 10px; box-sizing: border-box; background-color: #121826; border-radius: 6px; color: #fff; font-size: 7.5pt;">
+          <strong style="font-size: 9pt; display: block; text-align: center; margin-bottom: 5px;">Transaction Logs</strong>
+          <div style="text-align: center; margin-top: 25px; color: #aaa;">
+            <i class="bi bi-clock-history" style="font-size: 14pt; display: block;"></i>
+            <span>No transaction logs found.</span>
+          </div>
+        </div>
+
+        <!-- Card representation of Trader Profile -->
+        <div style="border: 1px solid #ccc; width: 200px; height: 140px; padding: 10px; box-sizing: border-box; background-color: #121826; border-radius: 6px; color: #fff; font-size: 7pt;">
+          <strong style="font-size: 9pt; display: block; text-align: center; margin-bottom: 5px;">Trader Profile</strong>
+          <div style="display: flex; gap: 5px; align-items: center; margin-bottom: 5px;">
+            <div style="border-radius: 50%; background: #0d6efd; width: 14px; height: 14px; text-align: center; font-size: 8px; line-height: 14px; font-weight: bold;">P</div>
+            <span>pranay (USER)</span>
+          </div>
+          <div style="margin-bottom: 10px;">Wallet: $10,000.00</div>
+          <button style="background: #198754; color: #fff; border: none; font-size: 8px; width: 100%; height: 18px; border-radius: 3px;">Deposit Virtual Cash</button>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer">20</div>
+  </div>
+
+  <!-- PAGE 27: CHAPTER 13: ADVANTAGES & LIMITATIONS (Page 21) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>13. Advantages & Limitations</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The **ShopEZ Stocks** application provides an accessible and secure learning environment for beginners, though it has some functional constraints that present opportunities for future development.
+      </p>
+
+      <h3>13.1 Advantages</h3>
+      <ul>
+        <li><strong>Risk-free Learning:</strong> The virtual trading sandbox allows users to learn market mechanics and practice trading strategies without risking real capital.</li>
+        <li><strong>Simple User Experience:</strong> A clean layout and visual charts simplify complex financial data, making it accessible to beginners.</li>
+        <li><strong>Responsive Design:</strong> The interface automatically adapts to different screen sizes, enabling users to check positions on mobile and desktop.</li>
+        <li><strong>JWT Security:</strong> Implements JSON Web Tokens for authentication, protecting user sessions and secure transactions.</li>
+      </ul>
+
+      <h3>13.2 Limitations</h3>
+      <ul>
+        <li><strong>Market Order Limits:</strong> Trades are executed immediately at current prices. Limit orders, stop losses, and options/margin trading are not supported.</li>
+        <li><strong>Simulated Price Feed:</strong> Prices are simulated on the backend, rather than sourced from live financial market feeds.</li>
+        <li><strong>Manual Funding:</strong> Depositing cash relies on a simple simulator button and does not process real payment transfers.</li>
+      </ul>
+    </div>
+    <div class="page-footer">21</div>
+  </div>
+
+  <!-- PAGE 28: CHAPTER 14: FUTURE ENHANCEMENTS (Page 22) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>14. Future Enhancements</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        To expand the application's capabilities, several enhancements are planned for future releases:
+      </p>
+
+      <h3>14.1 Real-Time Financial API Integration</h3>
+      <p>
+        Replacing the backend price simulation with a real-time price feed (e.g. Yahoo Finance, Finnhub, or Alpha Vantage) will allow users to practice trading using actual market prices and follow real-world market movements.
+      </p>
+
+      <h3>14.2 Advanced Order Types</h3>
+      <p>
+        Implementing support for limit orders, stop-loss triggers, and trailing stops will introduce users to more advanced trading strategies and risk management tools.
+      </p>
+
+      <h3>14.3 Social Trading & Leaderboards</h3>
+      <p>
+        Adding social features, such as user leaderboards, public portfolios, and trade sharing, will foster a collaborative learning environment and encourage friendly competition.
+      </p>
+
+      <h3>14.4 Multi-Factor Authentication (MFA)</h3>
+      <p>
+        Implementing SMS or authenticator-based multi-factor authentication will enhance account security, protecting user credentials and transaction histories.
+      </p>
+    </div>
+    <div class="page-footer">22</div>
+  </div>
+
+  <!-- PAGE 29: CHAPTER 15: CONCLUSION (Page 23) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>15. Conclusion</h1>
+      <div class="spacer-md"></div>
+      
+      <p>
+        The **ShopEZ Stocks** application successfully provides an accessible, risk-free virtual trading platform for beginners. By packaging complex financial data into a clean, modern interface, the platform reduces the barrier to entry for learning about financial markets. The application implements secure user authentication, interactive historical charting, and automatic portfolio calculations, demonstrating a complete full-stack MERN implementation.
+      </p>
+      
+      <p>
+        Developing the application during the summer internship allowed for the practical application of software engineering principles, database design, and modern web development technologies. The modular architecture separates concerns, ensuring a maintainable and scalable codebase that can support future features.
+      </p>
+
+      <p>
+        Ultimately, ShopEZ Stocks bridges the gap between financial theory and practice. The simulator provides a secure, engaging environment for users to gain confidence, analyze market trends, and practice execution strategies, serving as a valuable educational tool for aspiring investors.
+      </p>
+    </div>
+    <div class="page-footer">23</div>
+  </div>
+
+  <!-- PAGE 30: CHAPTER 16: REFERENCES (Page 24) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>16. References</h1>
+      <div class="spacer-md"></div>
+      
+      <p class="no-indent">
+        The following references and documentations were consulted during the development of this project:
+      </p>
+      
+      <ol>
+        <li><strong>React.js Documentation:</strong> "Getting Started with React Single Page Applications" - <a href="https://react.dev" target="_blank">https://react.dev</a></li>
+        <li><strong>Node.js and Express:</strong> "Building RESTful Web Services with Node and Express" - <a href="https://expressjs.com" target="_blank">https://expressjs.com</a></li>
+        <li><strong>Mongoose ODM:</strong> "Mongoose Schema Design & Database Validations" - <a href="https://mongoosejs.com" target="_blank">https://mongoosejs.com</a></li>
+        <li><strong>JSON Web Tokens:</strong> "Securing REST API Endpoints with JWT Authentication Standards" - <a href="https://jwt.io" target="_blank">https://jwt.io</a></li>
+        <li><strong>Chart.js Reference:</strong> "Interactive Chart Visualizations for Web Applications" - <a href="https://www.chartjs.org" target="_blank">https://www.chartjs.org</a></li>
+        <li><strong>Anurag University Guidelines:</strong> "Summer Internship Project Report Formatting Manual, CSE Department, 2026."</li>
+      </ol>
+    </div>
+    <div class="page-footer">24</div>
+  </div>
+
+  <!-- PAGE 31: CHAPTER 17: SOURCE CODE (Page 25) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h1>17. Source Code</h1>
+      <div class="spacer-md"></div>
+      
+      <h3>17.1 User Mongoose Schema Definition (User.js)</h3>
+      <pre style="font-size: 8pt; line-height: 1.2; padding: 10px; background-color: #f7fafc; border: 1px solid #e2e8f0; overflow: auto; max-height: 380px;">
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+
+const userSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+    role: { type: String, enum: ['USER', 'ADMIN'], default: 'USER' },
+    walletBalance: { type: Number, default: 10000.0 }
+  },
+  { timestamps: true }
+);
+
+// Hash password before saving
+userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) return next();
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
+});
+
+module.exports = mongoose.model('User', userSchema);
+      </pre>
+    </div>
+    <div class="page-footer">25</div>
+  </div>
+
+  <!-- PAGE 32: CHAPTER 17 CONTINUED: CLIENT SERVICE (Page 26) -->
+  <div class="page">
+    <div class="page-content">
+      <div class="spacer-md"></div>
+      <h3>17.2 Client Market API Service (stockService.js)</h3>
+      <pre style="font-size: 8pt; line-height: 1.2; padding: 10px; background-color: #f7fafc; border: 1px solid #e2e8f0; overflow: auto; max-height: 380px;">
+import axios from 'axios';
+
+// Get list of stocks with search, sector and pagination filters
+export const getStocks = async (search = '', sector = '', page = 1, limit = 8) => {
+  const response = await axios.get('/api/stocks', {
+    params: { search, sector, page, limit }
+  });
+  return response.data;
+};
+
+// Retrieve individual stock information by ID
+export const getStockById = async (id) => {
+  const response = await axios.get(`/api/stocks/${id}`);
+  return response.data;
+};
+
+// Create new transaction (Buy/Sell order execution)
+export const createTransaction = async (symbol, type, quantity) => {
+  const response = await axios.post('/api/trade', { symbol, type, quantity });
+  return response.data;
+};
+      </pre>
+    </div>
+    <div class="page-footer">26</div>
+  </div>
+
+  <!-- PAGE 33: APPENDIX: INTERNSHIP COMPLETION CERTIFICATE (Page 27) -->
+  <div class="page">
+    <div class="page-content" style="text-align: center; border: 4px double #1d3557; padding: 30px; box-sizing: border-box; height: 100%;">
+      <div class="spacer-md"></div>
+      
+      <span style="font-size: 20pt; font-weight: bold; color: #1d3557; display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">ShopEZ Systems Pvt. Ltd.</span>
+      <span style="font-size: 11pt; color: #e63946; display: block; font-weight: bold; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 0.5px;">Industry Internship Completion Certificate</span>
+      
+      <div style="border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; padding: 20px 0; margin-bottom: 30px;">
+        <span style="font-size: 12pt; display: block; font-style: italic; margin-bottom: 15px;">TO WHOMSOEVER IT MAY CONCERN</span>
+        
+        <p class="no-indent" style="line-height: 1.8; text-align: justify; font-size: 12pt; margin: 0 10px;">
+          This is to certify that <strong>Nallanagula Pranay Sai</strong>, a student of <strong>Anurag University</strong>, bearing Hall Ticket Number <strong>24EG105D38</strong>, has successfully completed his technical Summer Internship - I in Web Development at ShopEZ Systems Pvt. Ltd. from June 2026 to July 2026.
+        </p>
+        <p class="no-indent" style="line-height: 1.8; text-align: justify; font-size: 12pt; margin: 15px 10px 0 10px;">
+          During his internship, he worked on developing the <strong>"ShopEZ Stocks - Virtual Stock Trading System"</strong> using the MERN Stack. He demonstrated proficiency in frontend interface design, RESTful API development, database management, and authentication systems. His dedication, technical skills, and professionalism were commendable.
+        </p>
+      </div>
+
+      <p class="no-indent" style="font-size: 11pt; margin-bottom: 50px;">
+        We wish him the absolute best in all his future academic and professional endeavors.
+      </p>
+
+      <div class="spacer-lg"></div>
+      
+      <div style="display: flex; justify-content: space-between; margin-top: 60px; padding: 0 20px;">
+        <div style="text-align: left;">
+          <span style="font-weight: bold; display: block;">Authorized Signatory</span>
+          <span style="font-size: 10pt; color: #555;">Human Resources Department</span>
+          <span style="font-size: 10pt; color: #555;">ShopEZ Systems Pvt. Ltd.</span>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-weight: bold; display: block;">Hyderabad, India</span>
+          <span style="font-size: 10pt; color: #555;">Date: July 9, 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer">27</div>
+  </div>
+
+</body>
+</html>
+
